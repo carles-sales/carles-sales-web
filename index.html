@@ -485,11 +485,25 @@
     letter-spacing: 0.15em;
     padding: 0.5rem 0.9rem;
     border: 1px solid currentColor;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    white-space: nowrap;
   }
 
-  .cert-badge.done { color: #2d8659; }
-  .cert-badge.progress { color: var(--accent); }
-  .cert-badge.planned { color: var(--ink-soft); }
+  .cert-badge::before {
+    content: '';
+    width: 0.95rem;
+    height: 0.95rem;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--badge-icon) center / contain no-repeat;
+    mask: var(--badge-icon) center / contain no-repeat;
+  }
+
+  .cert-badge.done { color: #2d8659; --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.4'/%3E%3Cpath d='M5.2 8.3l1.9 1.9 3.7-4'/%3E%3C/svg%3E"); }
+  .cert-badge.progress { color: var(--accent); --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.4' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Cpath d='M8 3.7a4.3 4.3 0 0 1 0 8.6z' fill='%23000'/%3E%3C/svg%3E"); }
+  .cert-badge.planned { color: var(--ink-soft); --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-dasharray='1.6 2.4'%3E%3Ccircle cx='8' cy='8' r='6.4'/%3E%3C/svg%3E"); }
 
   /* PROJECTS */
   .project-card {
@@ -606,6 +620,38 @@
     line-height: 1.4;
   }
 
+  /* PROJECT PICTOGRAMS */
+  .project-art {
+    position: absolute;
+    top: 6.75rem;
+    right: 3rem;
+    width: 150px;
+    color: var(--accent);
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.6s ease;
+  }
+
+  .project-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .project-art svg * { vector-effect: non-scaling-stroke; }
+  .project-art .soft { opacity: 0.45; }
+  .project-art .dash { stroke-dasharray: 2 5; }
+  .project-art--bike { width: 172px; }
+  .project-art--soon { color: var(--ink-soft); }
+  .project-card:hover .project-art { opacity: 0.95; }
+  .project-card:hover .project-art--bike { transform: translateX(8px); }
+
   /* CONTACT */
   .contact {
     background: var(--bg-dark);
@@ -715,6 +761,16 @@
     .cert-item { grid-template-columns: 1fr; gap: 0.5rem; }
     .nav-links { display: none; }
     .project-header { flex-direction: column; }
+    .cert-badge { justify-self: start; }
+  }
+
+  @media (max-width: 1150px) {
+    .project-art, .project-art--bike { position: static; width: 80px; margin-bottom: 1.5rem; opacity: 0.85; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-art { transition: opacity 0.4s ease; }
+    .project-card:hover .project-art--bike { transform: none; }
   }
 </style>
 </head>
@@ -849,7 +905,7 @@
         <span class="cert-code">AB-620</span>
         <span class="cert-name" data-ca="Applied Skills · Copilot Studio Agents" data-es="Applied Skills · Copilot Studio Agents">Applied Skills · Copilot Studio Agents</span>
         <span class="cert-date" data-ca="En curs" data-es="En curso">En curs</span>
-        <span class="cert-badge progress" data-ca="Estudiant" data-es="Estudiando">Estudiant</span>
+        <span class="cert-badge progress" data-ca="En camí" data-es="En camino">En camí</span>
       </div>
     </div>
   </section>
@@ -862,14 +918,32 @@
     </div>
 
     <article class="project-card">
+      <div class="project-art project-art--bike" aria-hidden="true">
+        <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+          <path class="soft" d="M6 92.5 H154"/>
+          <circle cx="36" cy="68" r="24"/>
+          <circle cx="124" cy="68" r="24"/>
+          <circle cx="36" cy="68" r="1.8"/>
+          <circle cx="124" cy="68" r="1.8"/>
+          <path d="M36 68 L78 70 L66 36 Z"/>
+          <path d="M110.5 38 C 104 58, 92 70, 78 70"/>
+          <path d="M108 30 L124 68"/>
+          <circle cx="78" cy="70" r="5.5"/>
+          <path d="M78 70 L84 79 M80.5 79.5 H88"/>
+          <path d="M66 36 L63 27.5 M54 27 Q 61 23.5 70 26.5"/>
+          <path d="M108 30 L106 21 Q 99 18.5 93 24"/>
+          <path d="M112 16.5 H139 L136 31 H115 Z"/>
+          <path class="soft" d="M121 16.5 L122 31 M130 16.5 L129 31 M126 31 L124 66"/>
+        </svg>
+      </div>
       <div class="project-header">
         <h3 class="project-title" data-ca="Bicing <span class='italic'>Barcelona</span><br>amb Microsoft Fabric" data-es="Bicing <span class='italic'>Barcelona</span><br>con Microsoft Fabric">Bicing <span class="italic">Barcelona</span><br>amb Microsoft Fabric</h3>
         <span class="project-status" data-ca="En evolució" data-es="En evolución">En evolució</span>
       </div>
       <p class="project-desc"
-        data-ca="Quan i on es queden les estacions del Bicing sense bicis o sense forats? Anàlisi de l'estat de 546 estacions cada cinc minuts durant l'abril del 2026 (4,46 milions de captures d'Open Data BCN) íntegrament a Microsoft Fabric: ingesta al Lakehouse, model en estrella amb Direct Lake, 22 mesures DAX documentades i report a Power BI amb un mapa d'Azure Maps. Primera lectura: les estacions passen el 10,1% del temps sense bicis i el 3,9% sense forats; la part alta (Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó, Les Corts) es buida i Ciutat Vella i el front marítim s'omplen."
-        data-es="¿Cuándo y dónde se quedan las estaciones del Bicing sin bicis o sin anclajes libres? Análisis del estado de 546 estaciones cada cinco minutos durante abril de 2026 (4,46 millones de capturas de Open Data BCN) íntegramente en Microsoft Fabric: ingesta al Lakehouse, modelo en estrella con Direct Lake, 22 medidas DAX documentadas y report en Power BI con un mapa de Azure Maps. Primera lectura: las estaciones pasan el 10,1% del tiempo sin bicis y el 3,9% sin anclajes libres; la parte alta (Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó, Les Corts) se vacía y Ciutat Vella y el frente marítimo se llenan.">
-        Quan i on es queden les estacions del Bicing sense bicis o sense forats? Anàlisi de l'estat de 546 estacions cada cinc minuts durant l'abril del 2026 (4,46 milions de captures d'Open Data BCN) íntegrament a Microsoft Fabric: ingesta al Lakehouse, model en estrella amb Direct Lake, 22 mesures DAX documentades i report a Power BI amb un mapa d'Azure Maps. Primera lectura: les estacions passen el 10,1% del temps sense bicis i el 3,9% sense forats; la part alta (Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó, Les Corts) es buida i Ciutat Vella i el front marítim s'omplen.
+        data-ca="Quan i on es queden les estacions del Bicing sense bicis o sense forats? Anàlisi de l'estat de 545 estacions cada cinc minuts durant l'abril del 2026 (4,46 milions de captures d'Open Data BCN) íntegrament a Microsoft Fabric: ingesta al Lakehouse, model en estrella amb Direct Lake, 24 mesures DAX documentades i report a Power BI amb mapes d'Azure Maps per estació i per barri. Primera lectura: les estacions passen el 10,1% del temps sense bicis i el 3,9% sense forats; la part alta (Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó, Les Corts) es buida i Ciutat Vella i el front marítim s'omplen."
+        data-es="¿Cuándo y dónde se quedan las estaciones del Bicing sin bicis o sin anclajes libres? Análisis del estado de 545 estaciones cada cinco minutos durante abril de 2026 (4,46 millones de capturas de Open Data BCN) íntegramente en Microsoft Fabric: ingesta al Lakehouse, modelo en estrella con Direct Lake, 24 medidas DAX documentadas y report en Power BI con mapas de Azure Maps por estación y por barrio. Primera lectura: las estaciones pasan el 10,1% del tiempo sin bicis y el 3,9% sin anclajes libres; la parte alta (Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó, Les Corts) se vacía y Ciutat Vella y el frente marítimo se llenan.">
+        Quan i on es queden les estacions del Bicing sense bicis o sense forats? Anàlisi de l'estat de 545 estacions cada cinc minuts durant l'abril del 2026 (4,46 milions de captures d'Open Data BCN) íntegrament a Microsoft Fabric: ingesta al Lakehouse, model en estrella amb Direct Lake, 24 mesures DAX documentades i report a Power BI amb mapes d'Azure Maps per estació i per barri. Primera lectura: les estacions passen el 10,1% del temps sense bicis i el 3,9% sense forats; la part alta (Sarrià-Sant Gervasi, Gràcia, Horta-Guinardó, Les Corts) es buida i Ciutat Vella i el front marítim s'omplen.
       </p>
       <div class="project-stack">
         <span class="stack-tag">Microsoft Fabric</span>
@@ -881,14 +955,27 @@
         <span class="stack-tag">Power BI</span>
         <span class="stack-tag">Azure Maps</span>
       </div>
+      <div class="project-links">
+        <a href="https://github.com/carles-sales/fabric-bicing-barcelona" target="_blank" rel="noopener" data-ca="Documentació a GitHub" data-es="Documentación en GitHub">Documentació a GitHub</a>
+      </div>
       <p class="project-note"
-         data-ca="El report interactiu i el repositori amb la documentació es publicaran properament."
-         data-es="El report interactivo y el repositorio con la documentación se publicarán próximamente.">
-        El report interactiu i el repositori amb la documentació es publicaran properament.
+         data-ca="El report interactiu es publicarà properament."
+         data-es="El report interactivo se publicará próximamente.">
+        El report interactiu es publicarà properament.
       </p>
     </article>
 
     <article class="project-card" style="opacity: 0.7;">
+      <div class="project-art project-art--soon" aria-hidden="true">
+        <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+          <path class="dash" d="M57 25 Q 80 0 103 25"/>
+          <path d="M44 80 C 44 80 27 60 27 45 A 17 17 0 0 1 61 45 C 61 60 44 80 44 80 Z"/>
+          <circle cx="44" cy="45" r="6"/>
+          <path d="M116 80 C 116 80 99 60 99 45 A 17 17 0 0 1 133 45 C 133 60 116 80 116 80 Z"/>
+          <circle cx="116" cy="45" r="6"/>
+          <path class="soft" d="M33 89 H55 M105 89 H127"/>
+        </svg>
+      </div>
       <div class="project-header">
         <h3 class="project-title" data-ca="Turisme: Barcelona <span class='italic'>vs.</span> Madrid<br>amb Microsoft Fabric" data-es="Turismo: Barcelona <span class='italic'>vs.</span> Madrid<br>con Microsoft Fabric">Turisme: Barcelona <span class="italic">vs.</span> Madrid<br>amb Microsoft Fabric</h3>
         <span class="project-status" data-ca="Pròximament" data-es="Próximamente">Pròximament</span>
@@ -910,6 +997,14 @@
     </article>
 
     <article class="project-card" style="opacity: 0.4;">
+      <div class="project-art project-art--soon" aria-hidden="true">
+        <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M38 18 H110 A12 12 0 0 1 122 30 V62 A12 12 0 0 1 110 74 H60 L46 88 L48 74 H38 A12 12 0 0 1 26 62 V30 A12 12 0 0 1 38 18 Z"/>
+          <path d="M42 62 H106 M50 62 V50 H60 V62 M70 62 V40 H80 V62 M90 62 V30 H100 V62"/>
+          <path d="M140 6 Q 142 17 152 19 Q 142 21 140 32 Q 138 21 128 19 Q 138 17 140 6 Z"/>
+          <circle class="soft" cx="151" cy="40" r="1.6"/>
+        </svg>
+      </div>
       <div class="project-header">
         <h3 class="project-title" data-ca="Projecte <span class='italic'>3</span>" data-es="Proyecto <span class='italic'>3</span>">Projecte <span class="italic">3</span></h3>
         <span class="project-status" data-ca="Planejat" data-es="Planificado">Planejat</span>
