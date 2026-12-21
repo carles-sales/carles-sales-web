@@ -504,6 +504,10 @@
   .cert-badge.done { color: #2d8659; --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='6.4'/%3E%3Cpath d='M5.2 8.3l1.9 1.9 3.7-4'/%3E%3C/svg%3E"); }
   .cert-badge.progress { color: var(--accent); --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.4' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Cpath d='M8 3.7a4.3 4.3 0 0 1 0 8.6z' fill='%23000'/%3E%3C/svg%3E"); }
   .cert-badge.planned { color: var(--ink-soft); --badge-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-dasharray='1.6 2.4'%3E%3Ccircle cx='8' cy='8' r='6.4'/%3E%3C/svg%3E"); }
+  .cert-badge--path { padding: 0.325rem 0.75rem; }
+  .cert-badge--path::before { content: none; }
+  .cert-badge--path .trail { display: block; height: 1.4rem; width: auto; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 
   /* PROJECTS */
   .project-card {
@@ -905,7 +909,10 @@
         <span class="cert-code">AB-620</span>
         <span class="cert-name" data-ca="Applied Skills · Copilot Studio Agents" data-es="Applied Skills · Copilot Studio Agents">Applied Skills · Copilot Studio Agents</span>
         <span class="cert-date" data-ca="En curs" data-es="En curso">En curs</span>
-        <span class="cert-badge progress" data-ca="En camí" data-es="En camino">En camí</span>
+        <span class="cert-badge progress cert-badge--path">
+          <svg class="trail" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 16.6 C5 16.6 7 14.4 10.5 14.4 C14.5 14.4 17 19.4 22 19.4 H29.6"/><path d="M32.8 19.4 C38.5 19.4 40.5 12.6 46.5 12.6 C51.5 12.6 52.6 16.2 57 16.2 C61.6 16.2 63 9.2 70.4 9.2" stroke-width="1.5" stroke-dasharray=".1 3.1"/><g transform="translate(26.2 19.4)" stroke-width="1.6"><circle cx="1.45" cy="-15.5" r="1.95" fill="currentColor" stroke="none"/><path d="M1 -12.55 L-.15 -7.55 M.8 -11.75 L2.15 -9.55 L3.85 -8.65 M.8 -11.75 L-.75 -9.45 L-2.35 -8.15 M-.15 -7.55 L1.6 -4.05 L3.05 -.35 M-.15 -7.55 L-1.25 -3.85 L-3.55 -.75"/></g></svg>
+          <span class="visually-hidden" data-ca="En camí" data-es="En camino">En camí</span>
+        </span>
       </div>
     </div>
   </section>
