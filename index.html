@@ -652,9 +652,11 @@
   .project-art .soft { opacity: 0.45; }
   .project-art .dash { stroke-dasharray: 2 5; }
   .project-art--bike { width: 172px; }
+  .project-art--ring { width: 172px; }
   .project-art--soon { color: var(--ink-soft); }
   .project-card:hover .project-art { opacity: 0.95; }
   .project-card:hover .project-art--bike { transform: translateX(8px); }
+  .project-card:hover .project-art--ring { transform: translateY(-5px); }
 
   /* CONTACT */
   .contact {
@@ -770,11 +772,12 @@
 
   @media (max-width: 1150px) {
     .project-art, .project-art--bike { position: static; width: 80px; margin-bottom: 1.5rem; opacity: 0.85; }
+    .project-art--ring { position: static; width: 112px; margin-bottom: 1.5rem; opacity: 0.85; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .project-art { transition: opacity 0.4s ease; }
-    .project-card:hover .project-art--bike { transform: none; }
+    .project-card:hover .project-art--bike, .project-card:hover .project-art--ring { transform: none; }
   }
 </style>
 </head>
@@ -852,9 +855,9 @@
            data-es="Me fascina la idea de que los datos, bien trabajados, no solo describen el pasado sino que <span class='highlight'>abren preguntas</span> que nadie se había planteado. Por eso mi camino no se detiene en los visuales: quiero entender todo el ciclo de vida del dato, desde la ingesta hasta la decisión.">
           Em fascina la idea que les dades, ben treballades, no només descriuen el passat sinó que <span class="highlight">obren preguntes</span> que ningú s'havia plantejat. Per això el meu camí no s'atura als visuals: vull entendre tot el cicle de vida de la dada, des de la ingesta fins a la decisió.
         </p>
-        <p data-ca="Estic construint un portafoli amb tres projectes que reflecteixen aquesta visió. El primer és el del Bicing de Barcelona."
-           data-es="Estoy construyendo un portfolio con tres proyectos que reflejan esta visión. El primero es el del Bicing de Barcelona.">
-          Estic construint un portafoli amb tres projectes que reflecteixen aquesta visió. El primer és el del Bicing de Barcelona.
+        <p data-ca="Estic construint un portafoli de projectes que reflecteixen aquesta visió. Els dos primers són el del Bicing de Barcelona i el de les sardanes de Catalunya."
+           data-es="Estoy construyendo un portfolio de proyectos que reflejan esta visión. Los dos primeros son el del Bicing de Barcelona y el de las sardanas de Cataluña.">
+          Estic construint un portafoli de projectes que reflecteixen aquesta visió. Els dos primers són el del Bicing de Barcelona i el de les sardanes de Catalunya.
         </p>
       </div>
 
@@ -958,6 +961,54 @@
       <div class="project-links">
         <a href="https://github.com/carles-sales/fabric-bicing-barcelona" target="_blank" rel="noopener" data-ca="Documentació a GitHub" data-es="Documentación en GitHub">Documentació a GitHub</a>
         <a href="https://github.com/carles-sales/fabric-bicing-barcelona/blob/main/docs/bicing_barcelona_informe.pdf" target="_blank" rel="noopener" data-ca="Informe en PDF" data-es="Informe en PDF">Informe en PDF</a>
+      </div>
+      <p class="project-note"
+         data-ca="El report interactiu es publicarà properament."
+         data-es="El report interactivo se publicará próximamente.">
+        El report interactiu es publicarà properament.
+      </p>
+    </article>
+
+    <article class="project-card">
+      <div class="project-art project-art--ring" aria-hidden="true">
+        <svg viewBox="4 30 152 68" xmlns="http://www.w3.org/2000/svg">
+          <path class="dash soft" d="M10 85 Q80 68 150 85"/>
+          <path class="soft" d="M10 85 Q80 101 150 85"/>
+          <circle cx="22" cy="41.9" r="4.1"/>
+          <path d="M22 46.9 V64 L19 86.6 h-2.7 M22 64 L25.7 74.9 L28.2 86"/>
+          <circle cx="51" cy="42.6" r="4.4"/>
+          <path d="M51 47.9 V66.3 L54.2 90.6 h2.9 M51 66.3 L47 78.1 L44.3 90"/>
+          <circle cx="80" cy="41.9" r="4.6"/>
+          <path d="M80 47.6 V66.8 L76.7 92.2 h-3.1 M80 66.8 L84.2 79.1 L87 91.5"/>
+          <circle cx="109" cy="42.6" r="4.4"/>
+          <path d="M109 47.9 V66.3 L112.2 90.6 h2.9 M109 66.3 L105 78.1 L102.3 90"/>
+          <circle cx="138" cy="41.9" r="4.1"/>
+          <path d="M138 46.9 V64 L135 86.6 h-2.7 M138 64 L141.7 74.9 L144.2 86"/>
+          <path d="M11.3 40.8 L17.3 49.6 L22 48.2 L28.4 49.6 L36.5 38.4 L44.6 50.9 L51 49.3 L57.4 50.9 L65.5 38.2 L73.6 50.6 L80 49 L86.4 50.6 L94.5 38.2 L102.6 50.9 L109 49.3 L115.4 50.9 L123.5 38.4 L131.6 49.6 L138 48.2 L142.7 49.6 L148.7 40.8"/>
+        </svg>
+      </div>
+      <div class="project-header">
+        <h3 class="project-title" data-ca="Sardanes <span class='italic'>de Catalunya</span><br>amb Microsoft Fabric" data-es="Sardanas <span class='italic'>de Cataluña</span><br>con Microsoft Fabric">Sardanes <span class="italic">de Catalunya</span><br>amb Microsoft Fabric</h3>
+        <span class="project-status" data-ca="En evolució" data-es="En evolución">En evolució</span>
+      </div>
+      <p class="project-desc"
+        data-ca="Qui ha fet les sardanes, d'on són els compositors i com es compten? Les 33.422 sardanes i els 2.472 compositors que consten a Wikidata, íntegrament a Microsoft Fabric: un pipeline que baixa quatre consultes SPARQL, Lakehouse en tres capes amb SQL de Spark, model en estrella amb Direct Lake, 61 mesures DAX documentades i report a Power BI amb mapa per comarques, cercador i fitxes de compositor i de sardana. Resultat: el tiratge més habitual és 33&nbsp;×&nbsp;77 i el 83% dels tiratges tenen els curts i els llargs senars. Els llargs han passat de 74 a 81 compassos de mitjana en poc més d'un segle, i l'Alt Empordà dona cinc vegades més compositors per habitant que el Barcelonès."
+        data-es="¿Quién ha compuesto las sardanas, de dónde son los compositores y cómo se cuentan? Las 33.422 sardanas y los 2.472 compositores que constan en Wikidata, íntegramente en Microsoft Fabric: un pipeline que descarga cuatro consultas SPARQL, Lakehouse en tres capas con SQL de Spark, modelo en estrella con Direct Lake, 61 medidas DAX documentadas y report en Power BI con mapa por comarcas, buscador y fichas de compositor y de sardana. Resultado: el tiraje más habitual es 33&nbsp;×&nbsp;77 y el 83% de los tirajes tienen los cortos y los largos impares. Los largos han pasado de 74 a 81 compases de media en poco más de un siglo, y el Alt Empordà da cinco veces más compositores por habitante que el Barcelonès.">
+        Qui ha fet les sardanes, d'on són els compositors i com es compten? Les 33.422 sardanes i els 2.472 compositors que consten a Wikidata, íntegrament a Microsoft Fabric: un pipeline que baixa quatre consultes SPARQL, Lakehouse en tres capes amb SQL de Spark, model en estrella amb Direct Lake, 61 mesures DAX documentades i report a Power BI amb mapa per comarques, cercador i fitxes de compositor i de sardana. Resultat: el tiratge més habitual és 33&nbsp;×&nbsp;77 i el 83% dels tiratges tenen els curts i els llargs senars. Els llargs han passat de 74 a 81 compassos de mitjana en poc més d'un segle, i l'Alt Empordà dona cinc vegades més compositors per habitant que el Barcelonès.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Microsoft Fabric</span>
+        <span class="stack-tag">Data Pipeline</span>
+        <span class="stack-tag">Lakehouse</span>
+        <span class="stack-tag">Spark SQL</span>
+        <span class="stack-tag">Delta Lake</span>
+        <span class="stack-tag">Direct Lake</span>
+        <span class="stack-tag">DAX</span>
+        <span class="stack-tag">Power BI</span>
+        <span class="stack-tag">Wikidata</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/carles-sales/fabric-sardanes-catalunya" target="_blank" rel="noopener" data-ca="Documentació a GitHub" data-es="Documentación en GitHub">Documentació a GitHub</a>
       </div>
       <p class="project-note"
          data-ca="El report interactiu es publicarà properament."
