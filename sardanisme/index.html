@@ -2,144 +2,18 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sardanes de Catalunya</title>
 <meta name="robots" content="noindex">
-<title>Sardanes de Catalunya · Qui les ha fet, d'on són i com es compten</title>
-<link rel="icon" href="/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#f6f2ec;--card:#fff;--ink:#2b211b;--mut:#75675c;--ter:#c8451f;--blue:#2f6690;--line:#e8e0d6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.w{max-width:1080px;margin:auto;padding:24px 16px 56px}
-h1,h2{font-family:Georgia,Cambria,serif;margin:0;line-height:1.2}
-h1{font-size:clamp(28px,6vw,42px)} h2{font-size:21px;margin-bottom:12px}
-.sub{color:var(--mut);margin:6px 0 20px}
-.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 8px #3a2a1e12;margin-top:16px;min-width:0}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.k div{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 1px 8px #3a2a1e12}
-.k b{display:block;font-size:27px}.k span{color:var(--mut);font-size:13px}
-input{width:100%;font:inherit;padding:13px 15px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-input:focus{outline:none;border-color:var(--ter)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 16px}
-svg{width:100%;height:auto;display:block}
-#map path{stroke:#fff;stroke-width:1.2;cursor:pointer}
-#map path:hover,#map path.on{stroke:var(--ink);stroke-width:2.5}
-button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:5px 13px;cursor:pointer}
-button[aria-pressed=true]{background:var(--ter);border-color:var(--ter);color:#fff}
-.lk{border:0;border-radius:0;background:none;padding:0;color:var(--ter);text-align:left;text-decoration:underline}
-ul{list-style:none;margin:10px 0 0;padding:0}
-li{padding:8px 0;border-top:1px solid var(--line)}
-li small{display:block;color:var(--mut)}
-.scroll{max-height:420px;overflow:auto}
-.bar{display:grid;grid-template-columns:minmax(0,11em) 1fr 3.5em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
-.bar i{height:14px;background:var(--ter);border-radius:0 4px 4px 0;display:block}
-.bar>*:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.bar em{font-style:normal;color:var(--mut);text-align:right}
-.note{color:var(--mut);font-size:13px}
-#tip{min-height:1.5em;font-size:14px}
-a{color:var(--ter)}
+html,body{margin:0;height:100%;background:#f3f4f6;overflow:hidden}
+.v{position:fixed;inset:0;overflow:hidden}
+.v iframe{display:block;border:0;width:100%;height:calc(100% + 58px)}
 </style>
 </head>
 <body>
-<main class="w">
-<h1>Sardanes de Catalunya</h1>
-<p class="sub">Qui les ha fet, d'on són els compositors, quan es van estrenar i com es compten.</p>
-<div class="k" id="kpi"><div><span>Carregant les dades…</span></div></div>
-
-<section class="card">
-<h2>Cerca una sardana o un compositor</h2>
-<input id="q" type="search" placeholder="Per exemple: santa espina, Morera, 33 x 77…" aria-label="Cerca">
-<div class="two"><div><ul id="rc"></ul></div><div><ul id="rs" class="scroll"></ul></div></div>
-</section>
-
-<section class="card" id="fitxa" hidden></section>
-
-<div class="two">
-<section class="card">
-<h2>D'on són els compositors</h2>
-<p><button data-m="c" aria-pressed="true">Compositors</button> <button data-m="s" aria-pressed="false">Sardanes</button></p>
-<svg id="map" role="img" aria-label="Mapa de Catalunya per comarques"></svg>
-<div id="tip" class="note">Toca una comarca per veure'n els compositors.</div>
-</section>
-<section class="card"><h2 id="ct">Comarques amb més compositors</h2><div id="com" class="scroll"></div></section>
+<div class="v">
+<iframe title="Sardanes de Catalunya" src="https://app.fabric.microsoft.com/view?r=eyJrIjoiMGEyMDIxNTQtMDMwZC00OWE1LWEwZDItYjc0NDZhZDM4NmYwIiwidCI6IjdiYTQ5YTc3LTVlODQtNDY4ZC1iZjIwLTAyOGFiMDU1MDZmMSJ9&navContentPaneEnabled=false" allowfullscreen="true"></iframe>
 </div>
-
-<section class="card"><h2>Sardanes estrenades cada any, des del 1900</h2><svg id="yr" viewBox="0 0 1000 250" role="img" aria-label="Estrenes per any"></svg><div id="yt" class="note">Passa per sobre d'una barra per veure l'any.</div></section>
-
-<div class="two">
-<section class="card"><h2>Compositors amb més sardanes</h2><div id="top"></div></section>
-<section class="card"><h2>Tiratges més habituals</h2><div id="tir"></div><p class="note">Curts × llargs.</p></section>
-</div>
-
-<p class="note">Dades: <a href="https://www.wikidata.org">Wikidata</a> (CC0), baixades el desembre del 2026. Mapa: Institut Cartogràfic i Geològic de Catalunya (CC BY 4.0). El lloc és el de naixement del compositor. No totes les sardanes tenen totes les dades.<br>
-Carles Sales · Dades amb propòsit · <a href="https://carlessales.com">carlessales.com</a> · <a href="https://github.com/carles-sales/fabric-sardanes-catalunya">codi del projecte</a></p>
-</main>
-<script>
-const $=s=>document.querySelector(s), nf=n=>n.toLocaleString('de-DE');
-const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/·/g,'').replace(/×/g,'x');
-fetch('dades.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>$('#kpi').textContent="No s'han pogut carregar les dades. Torna a carregar la pàgina.");
-function start(D){
-const C=D.c,S=D.s, who=s=>Array.isArray(s[1])?s[1]:s[1]<0?[]:[s[1]];
-const by=C.map(()=>[]); S.forEach((s,i)=>who(s).forEach(c=>by[c].push(i)));
-const names=s=>who(s).map(c=>C[c][0]).join(' i ')||'Compositor desconegut';
-const comC={},comS={}; C.forEach((c,i)=>{const k=c[4];if(!k)return;(comC[k]=comC[k]||[]).push(i);(comS[k]=comS[k]||new Set());by[i].forEach(s=>comS[k].add(s))});
-const tir={},yrs={}; S.forEach(s=>{if(s[2]&&s[3]){const k=s[2]+' × '+s[3];tir[k]=(tir[k]||0)+1}if(s[4])yrs[s[4]]=(yrs[s[4]]||0)+1});
-const top=Object.entries(tir).sort((a,b)=>b[1]-a[1]);
-$('#kpi').textContent='';
-[['Sardanes',nf(S.length)],['Compositors',nf(C.length)],["Comarques d'origen",Object.keys(comC).length],["Amb any d'estrena",nf(S.filter(s=>s[4]).length)],['Tiratge més habitual',top[0][0]]].forEach(([a,b])=>{const d=el('div');d.append(el('span',a),el('b',b));$('#kpi').append(d)});
-
-const link=(t,f)=>{const b=el('button',t,'lk');b.type='button';b.onclick=f;return b};
-function sardLi(i){const s=S[i],li=el('li',s[0]);
-  const m=[names(s),s[2]&&s[3]?s[2]+' × '+s[3]:'tiratge no consta',s[4]||'any no consta'].join(' · ');
-  const sm=el('small',m);
-  who(s).forEach(c=>sm.append(' · ',link('fitxa'+(who(s).length>1?' de '+C[c][0]:''),()=>fitxa(c))));
-  if(D.sp[i]){const a=el('a','Spotify');a.href='https://open.spotify.com/track/'+D.sp[i];a.target='_blank';a.rel='noopener';sm.append(' · ',a)}
-  li.append(sm);return li}
-function more(ul,list,make,n=60){list.slice(0,n).forEach(i=>ul.append(make(i)));
-  if(list.length>n){const li=el('li');li.append(link('Mostra-les totes ('+nf(list.length)+')',()=>{li.remove();list.slice(n).forEach(i=>ul.append(make(i)))}));ul.append(li)}}
-function fitxa(c){const x=C[c],f=$('#fitxa');f.hidden=false;f.textContent='';
-  f.append(el('h2',x[0]));
-  f.append(el('p',[x[3]?'Lloc de naixement: '+x[3]+(x[4]?' ('+x[4]+')':''):'Lloc de naixement no consta',x[1]?x[1]+'–'+(x[2]||''):'',nf(by[c].length)+(by[c].length==1?' sardana':' sardanes')].filter(Boolean).join(' · '),'note'));
-  const u=el('ul',null,'scroll');more(u,by[c],sardLi,100);f.append(u);f.scrollIntoView({behavior:'smooth'})}
-const idxS=S.map(s=>norm(s[0]+' '+names(s)+' '+(s[4]||'')+' '+(s[2]&&s[3]?s[2]+' x '+s[3]:'')));
-const idxC=C.map(c=>norm(c[0]));
-let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{const q=norm(e.target.value.trim()),rc=$('#rc'),rs=$('#rs');rc.textContent=rs.textContent='';
-  if(q.length<2)return;
-  const cs=[],ss=[];idxC.forEach((v,i)=>v.includes(q)&&cs.push(i));idxS.forEach((v,i)=>v.includes(q)&&ss.push(i));
-  cs.sort((a,b)=>by[b].length-by[a].length);
-  rc.append(el('li',nf(cs.length)+' compositors'));cs.slice(0,8).forEach(c=>{const li=el('li');li.append(link(C[c][0],()=>fitxa(c)),el('small',nf(by[c].length)+' sardanes'));rc.append(li)});
-  rs.append(el('li',nf(ss.length)+' sardanes'));more(rs,ss,sardLi)},180)};
-
-const bars=(box,rows)=>{box.textContent='';const m=Math.max(...rows.map(r=>r[1]));rows.forEach(([a,v,f])=>{const d=el('div',null,'bar'),n=f?link(a,f):el('span',a),w=el('span'),i=el('i');i.style.width=(v/m*100)+'%';w.append(i);n.title=a;d.append(n,w,el('em',nf(v)));box.append(d)})};
-bars($('#top'),by.map((l,i)=>[C[i][0],l.length,()=>fitxa(i)]).sort((a,b)=>b[1]-a[1]).slice(0,15));
-bars($('#tir'),top.slice(0,15));
-
-const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-let mode='c',paths={};const val=k=>mode=='c'?(comC[k]||[]).length:(comS[k]?comS[k].size:0);
-const map=$('#map');for(const k in D.m){const p=sv('path',{d:D.m[k][1],tabindex:0});p.append(sv('title',{}));map.append(p);paths[k]=p;
-  p.onclick=()=>comarca(k);p.onkeydown=e=>e.key=='Enter'&&comarca(k)}
-const bb=map.getBBox();map.setAttribute('viewBox',[bb.x-4,bb.y-4,bb.width+8,bb.height+8].join(' '));
-function paint(){const vs=Object.keys(D.m).map(val),sc=['#f8e3da','#efbba8','#e28e70','#c8451f','#86290f'];
-  for(const k in paths){const v=val(k),q=Math.floor(vs.filter(x=>x<v).length/vs.length*5);
-    paths[k].style.fill=v?sc[Math.min(q,4)]:'#eee9e2';paths[k].firstChild.textContent=k+': '+nf(v)+(mode=='c'?' compositors':' sardanes')}
-  const w=mode=='c'?'compositors':'sardanes';$('#ct').textContent='Comarques amb més '+w;
-  bars($('#com'),Object.keys(D.m).map(k=>[k,val(k),()=>comarca(k)]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]))}
-function comarca(k){for(const n in paths)paths[n].classList.toggle('on',n==k);
-  const l=(comC[k]||[]).slice().sort((a,b)=>by[b].length-by[a].length);
-  $('#tip').textContent=k+': '+nf(l.length)+' compositors i '+nf(comS[k]?comS[k].size:0)+' sardanes';
-  $('#ct').textContent='Compositors · '+k;const box=$('#com');box.textContent='';
-  box.append(link('← Totes les comarques',()=>{paths[k].classList.remove('on');paint()}));
-  const u=el('ul');l.forEach(c=>{const li=el('li');li.append(link(C[c][0],()=>fitxa(c)),el('small',[C[c][3],nf(by[c].length)+' sardanes'].filter(Boolean).join(' · ')));u.append(li)});box.append(u)}
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(o=>o.setAttribute('aria-pressed',o==b));paint()});
-paint();
-
-const Y=[];for(let y=1900;y<=2026;y++)Y.push([y,yrs[y]||0]);const max=Math.max(...Y.map(r=>r[1])),svg=$('#yr'),W=1000/Y.length;
-[100,200,300].forEach(v=>{const y=225-v/max*215;svg.append(sv('line',{x1:0,x2:1000,y1:y,y2:y,stroke:'#e8e0d6'}));const t=sv('text',{x:0,y:y-3,fill:'#75675c','font-size':11});t.textContent=v;svg.append(t)});
-Y.forEach(([y,v],i)=>{const r=sv('rect',{x:i*W+.8,y:225-v/max*215,width:W-1.6,height:v/max*215,fill:'#c8451f'}),h=sv('rect',{x:i*W,y:0,width:W,height:225,fill:'transparent'});
-  h.onpointerenter=h.onclick=()=>$('#yt').textContent=y+': '+nf(v)+' sardanes estrenades';svg.append(r,h);
-  if(y%20==0){const t=sv('text',{x:i*W,y:243,fill:'#75675c','font-size':12});t.textContent=y;svg.append(t)}});
-}
-</script>
 </body>
 </html>
